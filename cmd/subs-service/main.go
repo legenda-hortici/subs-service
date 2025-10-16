@@ -24,13 +24,6 @@ const (
 	envError = "error"
 )
 
-// docker-compose up --build -d // поднятие сервиса, бд и админки
-
-// генерация swagger
-//  swag init --generalInfo cmd/subs-service/main.go --output docs --parseDependency --parseInternal
-
-// http://localhost:8000/swagger/index.html // документация swagger
-
 // @title Subscriptions API
 // @version 1.0
 // @description API for managing subscriptions.

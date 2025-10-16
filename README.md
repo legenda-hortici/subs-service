@@ -58,7 +58,12 @@ database:
   pool_max_conn_idle_time: "150s"
 ```
 
-### 4. Запуск через Docker Compose
+### 4. Генерация Swagger-документации
+```bash
+  swag init --generalInfo cmd/subs-service/main.go --output docs --parseDependency --parseInternal
+```
+
+### 5. Запуск через Docker Compose
 ```bash
 docker-compose up -d
 ```
