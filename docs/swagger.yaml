@@ -1,0 +1,285 @@
+basePath: /api
+definitions:
+  github_com_legenda-hortici_subs-service_internal_dto.GetSubscriptionResponseDTO:
+    properties:
+      amount:
+        type: integer
+      date_end:
+        type: string
+      date_start:
+        type: string
+      id:
+        type: integer
+      service_name:
+        type: string
+      user_id:
+        type: string
+    type: object
+  github_com_legenda-hortici_subs-service_internal_dto.SubscriptionDTO:
+    properties:
+      amount:
+        type: integer
+      date_end:
+        type: string
+      date_start:
+        type: string
+      service_name:
+        type: string
+      user_id:
+        type: string
+    required:
+    - amount
+    - date_end
+    - date_start
+    - service_name
+    - user_id
+    type: object
+  github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO:
+    properties:
+      code:
+        type: integer
+      id: {}
+      message:
+        type: string
+    type: object
+  github_com_legenda-hortici_subs-service_internal_dto.UpdateSubscriptionRequestDTO:
+    properties:
+      amount:
+        type: integer
+      date_end:
+        type: string
+      date_start:
+        type: string
+      service_name:
+        type: string
+      user_id:
+        type: string
+    required:
+    - amount
+    - date_end
+    - date_start
+    - service_name
+    - user_id
+    type: object
+host: localhost:8000
+info:
+  contact: {}
+  description: API for managing subscriptions.
+  title: Subscriptions API
+  version: "1.0"
+paths:
+  /subscriptions:
+    get:
+      consumes:
+      - application/json
+      description: Get list of all subscriptions with pagination
+      parameters:
+      - description: Pagination offset
+        in: query
+        name: offset
+        type: integer
+      - description: Pagination limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.GetSubscriptionResponseDTO'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Get all subscriptions
+      tags:
+      - Subscriptions
+    post:
+      consumes:
+      - application/json
+      description: Add new subscription info
+      parameters:
+      - description: Add subscription
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Create subscription
+      tags:
+      - Subscriptions
+  /subscriptions/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete subscription by ID
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Delete subscription
+      tags:
+      - Subscriptions
+    get:
+      consumes:
+      - application/json
+      description: Get single subscription info by ID
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.GetSubscriptionResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Get subscription by ID
+      tags:
+      - Subscriptions
+    put:
+      consumes:
+      - application/json
+      description: Update subscription info by ID
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated subscription data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.UpdateSubscriptionRequestDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Update subscription
+      tags:
+      - Subscriptions
+  /subscriptions/total:
+    get:
+      consumes:
+      - application/json
+      description: Get the total cost of all subscriptions for a selected period,
+        with optional filters by user ID and service name.
+      parameters:
+      - description: User ID (UUID)
+        in: query
+        name: user_id
+        type: string
+      - description: Service name (case-insensitive)
+        in: query
+        name: service_name
+        type: string
+      - description: Start date of the period in format MM-YYYY (e.g. 07-2025)
+        in: query
+        name: date_from
+        type: string
+      - description: End date of the period in format MM-YYYY (e.g. 09-2025)
+        in: query
+        name: date_to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Returned total amount
+          schema:
+            additionalProperties:
+              format: float64
+              type: number
+            type: object
+        "400":
+          description: Invalid input or wrong date format
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/github_com_legenda-hortici_subs-service_internal_dto.SubscriptionResponseDTO'
+      summary: Get total subscription amount
+      tags:
+      - Subscriptions
+swagger: "2.0"
